@@ -41,7 +41,7 @@ export default function AnalyticsPage() {
           <p className="text-sm font-semibold text-indigo-600 mb-2">Average Attendance</p>
           <div className="flex items-baseline gap-2">
             <span className="font-display text-4xl font-bold text-indigo-900 dark:text-indigo-300">
-              {avgAttendance?.avg_attendance ? Math.round(avgAttendance.avg_attendance) : 0}
+              {avgAttendance?.avg_attendance ? Math.round(Number(avgAttendance.avg_attendance)) : 0}
             </span>
             <span className="text-sm font-medium text-muted-foreground">students/meal</span>
           </div>
@@ -52,7 +52,7 @@ export default function AnalyticsPage() {
           <div className="flex items-baseline gap-2">
             <span className="font-display text-4xl font-bold text-emerald-900 dark:text-emerald-300">
               {mealRatings && mealRatings.length > 0 
-                ? (mealRatings.reduce((acc, curr) => acc + curr.avg_rating, 0) / mealRatings.length).toFixed(1) 
+                ? (mealRatings.reduce((acc, curr) => acc + Number(curr.avg_rating), 0) / mealRatings.length).toFixed(1) 
                 : 0}
             </span>
             <span className="text-sm font-medium text-muted-foreground">/ 5.0</span>
@@ -63,7 +63,7 @@ export default function AnalyticsPage() {
           <p className="text-sm font-semibold text-rose-600 mb-2">Total Waste (7 Days)</p>
           <div className="flex items-baseline gap-2">
             <span className="font-display text-4xl font-bold text-rose-900 dark:text-rose-300">
-              {dailyWaste?.reduce((acc, curr) => acc + curr.total_waste_kg, 0).toFixed(1) || 0}
+              {dailyWaste && dailyWaste.length > 0 ? dailyWaste.reduce((acc, curr) => acc + Number(curr.total_waste_kg), 0).toFixed(1) : 0}
             </span>
             <span className="text-sm font-medium text-muted-foreground">kg</span>
           </div>
@@ -153,7 +153,7 @@ export default function AnalyticsPage() {
                       </div>
                     </td>
                     <td className="px-6 py-4 text-right font-display font-bold text-amber-500 text-lg">
-                      {meal.avg_rating.toFixed(1)} ★
+                      {Number(meal.avg_rating).toFixed(1)} ★
                     </td>
                   </tr>
                 ))}
@@ -188,7 +188,7 @@ export default function AnalyticsPage() {
                       {meal.total_waste_kg}
                     </td>
                     <td className="px-6 py-4 text-right">
-                      <Badge variant="danger">{meal.waste_percentage.toFixed(1)}%</Badge>
+                      <Badge variant="danger">{Number(meal.waste_percentage).toFixed(1)}%</Badge>
                     </td>
                   </tr>
                 ))}
@@ -222,12 +222,12 @@ export default function AnalyticsPage() {
                   <td className="px-6 py-4 text-right font-semibold">{row.total_attendance}</td>
                   <td className="px-6 py-4 text-right">
                     {row.avg_rating ? (
-                       <span className="text-amber-500 font-bold">{row.avg_rating.toFixed(1)} ★</span>
+                       <span className="text-amber-500 font-bold">{Number(row.avg_rating).toFixed(1)} ★</span>
                     ) : '-'}
                   </td>
                   <td className="px-6 py-4 text-right">
                     {row.total_waste_kg ? (
-                       <span className={row.total_waste_kg > 10 ? "text-rose-500 font-bold" : ""}>{row.total_waste_kg.toFixed(1)}</span>
+                       <span className={Number(row.total_waste_kg) > 10 ? "text-rose-500 font-bold" : ""}>{Number(row.total_waste_kg).toFixed(1)}</span>
                     ) : '-'}
                   </td>
                 </tr>
