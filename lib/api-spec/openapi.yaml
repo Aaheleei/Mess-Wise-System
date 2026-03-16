@@ -1,22 +1,35 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: MessWise API - Mess Food Feedback & Waste Tracking System
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: students
+    description: Student management
+  - name: meals
+    description: Meal management
+  - name: menu
+    description: Menu management
+  - name: attendance
+    description: Attendance tracking
+  - name: feedback
+    description: Feedback management
+  - name: waste
+    description: Waste tracking
+  - name: analytics
+    description: Analytics and reports
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +37,317 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /students:
+    get:
+      operationId: getStudents
+      tags: [students]
+      summary: Get all students
+      responses:
+        "200":
+          description: List of students
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Student"
+    post:
+      operationId: addStudent
+      tags: [students]
+      summary: Add a new student
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateStudent"
+      responses:
+        "201":
+          description: Student created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Student"
+
+  /meals:
+    get:
+      operationId: getMeals
+      tags: [meals]
+      summary: Get all meals
+      responses:
+        "200":
+          description: List of meals
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Meal"
+    post:
+      operationId: addMeal
+      tags: [meals]
+      summary: Add a new meal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateMeal"
+      responses:
+        "201":
+          description: Meal created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Meal"
+
+  /menu:
+    get:
+      operationId: getMenu
+      tags: [menu]
+      summary: Get all menu items
+      responses:
+        "200":
+          description: List of menu items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MenuItem"
+    post:
+      operationId: addMenuItem
+      tags: [menu]
+      summary: Add a menu item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateMenuItem"
+      responses:
+        "201":
+          description: Menu item created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MenuItem"
+
+  /attendance:
+    get:
+      operationId: getAttendance
+      tags: [attendance]
+      summary: Get attendance records
+      responses:
+        "200":
+          description: Attendance records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AttendanceRecord"
+    post:
+      operationId: recordAttendance
+      tags: [attendance]
+      summary: Record student attendance
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAttendance"
+      responses:
+        "201":
+          description: Attendance recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AttendanceRecord"
+
+  /feedback:
+    get:
+      operationId: getFeedback
+      tags: [feedback]
+      summary: Get all feedback
+      responses:
+        "200":
+          description: Feedback list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FeedbackRecord"
+    post:
+      operationId: submitFeedback
+      tags: [feedback]
+      summary: Submit meal feedback
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateFeedback"
+      responses:
+        "201":
+          description: Feedback submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeedbackRecord"
+
+  /waste:
+    get:
+      operationId: getWaste
+      tags: [waste]
+      summary: Get waste records
+      responses:
+        "200":
+          description: Waste records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/WasteRecord"
+    post:
+      operationId: recordWaste
+      tags: [waste]
+      summary: Record food waste
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateWaste"
+      responses:
+        "201":
+          description: Waste recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WasteRecord"
+
+  /analytics/meal-ratings:
+    get:
+      operationId: getMealRatings
+      tags: [analytics]
+      summary: Average feedback rating per meal
+      responses:
+        "200":
+          description: Meal ratings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MealRating"
+
+  /analytics/attendance-per-meal:
+    get:
+      operationId: getAttendancePerMeal
+      tags: [analytics]
+      summary: Total attendance per meal
+      responses:
+        "200":
+          description: Attendance per meal
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AttendancePerMeal"
+
+  /analytics/daily-waste:
+    get:
+      operationId: getDailyWaste
+      tags: [analytics]
+      summary: Total food waste per day
+      responses:
+        "200":
+          description: Daily waste
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DailyWaste"
+
+  /analytics/top-meals:
+    get:
+      operationId: getTopMeals
+      tags: [analytics]
+      summary: Top 5 meals by rating
+      responses:
+        "200":
+          description: Top meals
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MealRating"
+
+  /analytics/highest-wastage:
+    get:
+      operationId: getHighestWastage
+      tags: [analytics]
+      summary: Meals with highest wastage
+      responses:
+        "200":
+          description: Meals with highest wastage
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MealWastage"
+
+  /analytics/weekly-report:
+    get:
+      operationId: getWeeklyReport
+      tags: [analytics]
+      summary: Weekly mess report
+      responses:
+        "200":
+          description: Weekly report
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/WeeklyReport"
+
+  /analytics/avg-attendance:
+    get:
+      operationId: getAvgAttendance
+      tags: [analytics]
+      summary: Average attendance across all meals
+      responses:
+        "200":
+          description: Average attendance
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AvgAttendance"
+
+  /analytics/waste-alerts:
+    get:
+      operationId: getWasteAlerts
+      tags: [analytics]
+      summary: Get waste threshold alerts
+      responses:
+        "200":
+          description: Waste alerts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/WasteAlert"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +358,376 @@ components:
       required:
         - status
 
+    Student:
+      type: object
+      properties:
+        student_id:
+          type: integer
+        roll_number:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+        department:
+          type: string
+        year_of_study:
+          type: integer
+        phone:
+          type: string
+        created_at:
+          type: string
+      required:
+        - student_id
+        - roll_number
+        - name
+        - email
+        - department
+        - year_of_study
+
+    CreateStudent:
+      type: object
+      properties:
+        roll_number:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+        department:
+          type: string
+        year_of_study:
+          type: integer
+        phone:
+          type: string
+      required:
+        - roll_number
+        - name
+        - email
+        - department
+        - year_of_study
+
+    Meal:
+      type: object
+      properties:
+        meal_id:
+          type: integer
+        meal_type:
+          type: string
+        meal_date:
+          type: string
+        prepared_quantity_kg:
+          type: number
+        created_at:
+          type: string
+      required:
+        - meal_id
+        - meal_type
+        - meal_date
+        - prepared_quantity_kg
+
+    CreateMeal:
+      type: object
+      properties:
+        meal_type:
+          type: string
+        meal_date:
+          type: string
+        prepared_quantity_kg:
+          type: number
+      required:
+        - meal_type
+        - meal_date
+        - prepared_quantity_kg
+
+    MenuItem:
+      type: object
+      properties:
+        menu_id:
+          type: integer
+        meal_id:
+          type: integer
+        item_name:
+          type: string
+        item_category:
+          type: string
+        is_vegetarian:
+          type: boolean
+      required:
+        - menu_id
+        - meal_id
+        - item_name
+        - item_category
+
+    CreateMenuItem:
+      type: object
+      properties:
+        meal_id:
+          type: integer
+        item_name:
+          type: string
+        item_category:
+          type: string
+        is_vegetarian:
+          type: boolean
+      required:
+        - meal_id
+        - item_name
+        - item_category
+
+    AttendanceRecord:
+      type: object
+      properties:
+        attendance_id:
+          type: integer
+        student_id:
+          type: integer
+        meal_id:
+          type: integer
+        attended:
+          type: boolean
+        student_name:
+          type: string
+        meal_type:
+          type: string
+        meal_date:
+          type: string
+      required:
+        - attendance_id
+        - student_id
+        - meal_id
+        - attended
+
+    CreateAttendance:
+      type: object
+      properties:
+        student_id:
+          type: integer
+        meal_id:
+          type: integer
+        attended:
+          type: boolean
+      required:
+        - student_id
+        - meal_id
+        - attended
+
+    FeedbackRecord:
+      type: object
+      properties:
+        feedback_id:
+          type: integer
+        student_id:
+          type: integer
+        meal_id:
+          type: integer
+        rating:
+          type: integer
+        comments:
+          type: string
+        feedback_date:
+          type: string
+        student_name:
+          type: string
+        meal_type:
+          type: string
+        meal_date:
+          type: string
+      required:
+        - feedback_id
+        - student_id
+        - meal_id
+        - rating
+
+    CreateFeedback:
+      type: object
+      properties:
+        student_id:
+          type: integer
+        meal_id:
+          type: integer
+        rating:
+          type: integer
+        comments:
+          type: string
+      required:
+        - student_id
+        - meal_id
+        - rating
+
+    WasteRecord:
+      type: object
+      properties:
+        waste_id:
+          type: integer
+        meal_id:
+          type: integer
+        waste_quantity_kg:
+          type: number
+        waste_category:
+          type: string
+        recorded_by:
+          type: string
+        waste_date:
+          type: string
+        meal_type:
+          type: string
+        meal_date:
+          type: string
+      required:
+        - waste_id
+        - meal_id
+        - waste_quantity_kg
+        - waste_category
+        - recorded_by
+        - waste_date
+
+    CreateWaste:
+      type: object
+      properties:
+        meal_id:
+          type: integer
+        waste_quantity_kg:
+          type: number
+        waste_category:
+          type: string
+        recorded_by:
+          type: string
+        waste_date:
+          type: string
+      required:
+        - meal_id
+        - waste_quantity_kg
+        - waste_category
+        - recorded_by
+        - waste_date
+
+    MealRating:
+      type: object
+      properties:
+        meal_id:
+          type: integer
+        meal_type:
+          type: string
+        meal_date:
+          type: string
+        avg_rating:
+          type: number
+        total_feedbacks:
+          type: integer
+      required:
+        - meal_id
+        - meal_type
+        - meal_date
+        - avg_rating
+        - total_feedbacks
+
+    AttendancePerMeal:
+      type: object
+      properties:
+        meal_id:
+          type: integer
+        meal_type:
+          type: string
+        meal_date:
+          type: string
+        total_attended:
+          type: integer
+        total_students:
+          type: integer
+      required:
+        - meal_id
+        - meal_type
+        - meal_date
+        - total_attended
+        - total_students
+
+    DailyWaste:
+      type: object
+      properties:
+        waste_date:
+          type: string
+        total_waste_kg:
+          type: number
+        waste_records:
+          type: integer
+      required:
+        - waste_date
+        - total_waste_kg
+        - waste_records
+
+    MealWastage:
+      type: object
+      properties:
+        meal_id:
+          type: integer
+        meal_type:
+          type: string
+        meal_date:
+          type: string
+        total_waste_kg:
+          type: number
+        prepared_quantity_kg:
+          type: number
+        waste_percentage:
+          type: number
+      required:
+        - meal_id
+        - meal_type
+        - meal_date
+        - total_waste_kg
+        - prepared_quantity_kg
+        - waste_percentage
+
+    WeeklyReport:
+      type: object
+      properties:
+        meal_date:
+          type: string
+        meal_type:
+          type: string
+        total_attendance:
+          type: integer
+        avg_rating:
+          type: number
+        total_waste_kg:
+          type: number
+      required:
+        - meal_date
+        - meal_type
+        - total_attendance
+
+    AvgAttendance:
+      type: object
+      properties:
+        avg_attendance:
+          type: number
+        total_meals:
+          type: integer
+      required:
+        - avg_attendance
+        - total_meals
+
+    WasteAlert:
+      type: object
+      properties:
+        alert_id:
+          type: integer
+        meal_id:
+          type: integer
+        meal_type:
+          type: string
+        meal_date:
+          type: string
+        waste_quantity_kg:
+          type: number
+        threshold_kg:
+          type: number
+        alert_time:
+          type: string
+      required:
+        - alert_id
+        - meal_id
+        - waste_quantity_kg
+        - threshold_kg
+        - alert_time

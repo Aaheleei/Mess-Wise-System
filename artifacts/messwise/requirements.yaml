@@ -1,0 +1,20 @@
+packages:
+  "recharts": "For dashboard and analytics charts"
+  "framer-motion": "For page transitions and smooth UI animations"
+  "date-fns": "For human-readable date formatting"
+  "clsx": "For merging Tailwind classes"
+  "tailwind-merge": "For resolving Tailwind class conflicts"
+  "react-hook-form": "For robust form state management"
+  "@hookform/resolvers": "For Zod schema validation in forms"
+
+images:
+  - path: "artifacts/messwise/public/images/logo.png"
+    description: "Minimalist, clean, and professional logo for 'MessWise', an institutional food and waste tracking system. Green and white color palette, geometric leaf and data chart combination."
+    aspect_ratio: "1:1"
+  - path: "artifacts/messwise/public/images/hero-bg.png"
+    description: "Subtle, abstract geometric background in very light institutional green and white. Soft light, clean and professional."
+    aspect_ratio: "16:9"
+
+notes:
+  - Uses @workspace/api-client-react for TanStack Query hooks.
+  - Mutations expect variables in `{ data: Payload }` format based on Orval generated code.
